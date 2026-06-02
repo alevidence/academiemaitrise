@@ -1,0 +1,229 @@
+
+<style>
+:root{--noir:#1A1A2E;--or:#C9A84C;--or-cl:#FFF8E7;--gris:#6B7280;--gris-cl:#F5F5F7;--blanc:#FFFFFF;--bleu:#1E3A5F;--viol:#3D1A6E;--bord:#5C0A1F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Palatino Linotype',serif;background:var(--blanc);color:var(--noir);line-height:1.7}
+.preview-wrap{width:100%;font-family:Georgia,serif;background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.pv-nav{background:var(--noir);padding:14px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a3e}
+.pv-logo{font-family:'Helvetica Neue',sans-serif;font-size:0.78rem;letter-spacing:0.14em;color:var(--or);text-transform:uppercase;font-weight:700}
+.pv-btn{font-family:'Helvetica Neue',sans-serif;background:var(--or);color:var(--noir);padding:7px 18px;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer}
+.pv-hero{background:var(--noir);padding:56px 40px;text-align:center;position:relative}
+.pv-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1e1e3a 0%,var(--noir) 70%);pointer-events:none}
+.pv-hero>*{position:relative;z-index:1}
+.pv-overtitle{font-family:'Helvetica Neue',sans-serif;font-size:0.65rem;letter-spacing:0.22em;color:var(--or);text-transform:uppercase;margin-bottom:22px}
+.pv-h1{font-size:2rem;color:#fff;line-height:1.15;max-width:600px;margin:0 auto 18px;font-weight:normal}
+.pv-h1 em{color:var(--or);font-style:normal}
+.pv-sub{font-size:0.9rem;color:#a0a8b8;max-width:440px;margin:0 auto 36px;font-style:italic}
+.pv-cta{font-family:'Helvetica Neue',sans-serif;background:var(--or);color:var(--noir);padding:14px 40px;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;display:inline-block}
+.pv-note{font-family:'Helvetica Neue',sans-serif;font-size:0.7rem;color:var(--gris);margin-top:12px;letter-spacing:0.06em}
+.pv-sep{width:48px;height:1px;background:var(--or);margin:40px auto 0}
+.pv-social{background:#12121f;border-top:1px solid #2a2a3e;padding:16px;text-align:center;font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;color:var(--gris)}
+.pv-social strong{color:var(--or)}
+.pv-section{padding:48px 40px}
+.pv-section.grey{background:var(--gris-cl)}
+.pv-section.dark{background:var(--noir)}
+.pv-section.cream{background:var(--or-cl)}
+.pv-label{font-family:'Helvetica Neue',sans-serif;font-size:0.65rem;letter-spacing:0.22em;color:var(--or);text-transform:uppercase;margin-bottom:14px}
+.pv-h2{font-size:1.6rem;line-height:1.2;margin-bottom:16px;font-weight:normal}
+.pv-h2.light{color:#fff}
+.pv-orline{width:40px;height:2px;background:var(--or);margin:0 0 28px}
+.pv-body{font-size:0.9rem;color:#3a3a4e;line-height:1.8}
+.pv-body.muted{color:#a0a8b8}
+.pv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.pv-prob-item{padding:22px;border-left:3px solid var(--or);background:#fff}
+.pv-prob-item p{font-size:0.85rem;color:#3a3a4e;line-height:1.7;font-style:italic}
+.pv-encadre{background:var(--noir);color:#fff;padding:32px 40px;margin:28px 0;border-left:4px solid var(--or)}
+.pv-encadre p{font-size:0.95rem;line-height:1.85;font-style:italic;color:#d8d8e8}
+.pv-encadre em{color:var(--or);font-style:normal}
+.pv-prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.pv-card{padding:28px 22px;background:#12121f;border-top:3px solid transparent}
+.pv-card.p0{border-top-color:var(--or)}
+.pv-card.p1{border-top-color:var(--bleu)}
+.pv-card.p2{border-top-color:var(--viol)}
+.pv-card.p3{border-top-color:var(--bord)}
+.pv-pnum{font-family:'Helvetica Neue',sans-serif;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:10px}
+.p0 .pv-pnum{color:var(--or)}.p1 .pv-pnum{color:#6a9fd8}.p2 .pv-pnum{color:#a07ed8}.p3 .pv-pnum{color:#c87070}
+.pv-ptitle{font-size:1.1rem;color:#fff;margin-bottom:8px;line-height:1.3}
+.pv-psub{font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;color:var(--gris);margin-bottom:12px}
+.pv-pcount{font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;color:var(--gris)}
+.pv-pcount strong{color:var(--or)}
+.pv-pourqui{margin-top:24px}
+.pv-pourqui-item{display:flex;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #e5e5ee}
+.pv-pourqui-item:last-child{border-bottom:none}
+.pv-check{font-size:0.85rem;color:var(--or);flex-shrink:0;margin-top:4px}
+.pv-pourqui-text{font-size:0.88rem;color:#3a3a4e;line-height:1.7}
+.pv-pas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pv-pas-item{padding:18px;background:#fff;display:flex;gap:12px;align-items:flex-start}
+.pv-x{font-family:'Helvetica Neue',sans-serif;color:var(--bord);font-weight:700;font-size:0.9rem;flex-shrink:0}
+.pv-pas-text{font-size:0.83rem;color:#3a3a4e;line-height:1.6}
+.pv-avantages{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px}
+.pv-av-item{text-align:center;padding:22px 14px}
+.pv-av-num{font-family:'Helvetica Neue',sans-serif;font-size:1.8rem;color:var(--or);font-weight:700;margin-bottom:8px;display:block}
+.pv-av-text{font-family:'Helvetica Neue',sans-serif;font-size:0.78rem;color:#a0a8b8;line-height:1.6}
+.pv-form-wrap{background:#12121f;padding:32px;border:1px solid #2a2a3e;margin-top:28px}
+.pv-form-row{display:flex;gap:12px;margin-bottom:12px}
+.pv-field{flex:1}
+.pv-field label{font-family:'Helvetica Neue',sans-serif;display:block;font-size:0.62rem;letter-spacing:0.12em;color:var(--gris);text-transform:uppercase;margin-bottom:6px}
+.pv-field input,.pv-field select{width:100%;padding:10px 14px;background:#1e1e32;border:1px solid #3a3a5e;color:#fff;font-size:0.85rem;border-radius:2px;font-family:Georgia,serif}
+.pv-submit{width:100%;padding:14px;background:var(--or);color:var(--noir);border:none;cursor:pointer;font-family:'Helvetica Neue',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-top:6px}
+.pv-form-note{font-family:'Helvetica Neue',sans-serif;font-size:0.7rem;color:var(--gris);text-align:center;margin-top:12px;line-height:1.6}
+.pv-footer{background:#0d0d1a;padding:36px 32px;text-align:center}
+.pv-foot-logo{font-family:'Helvetica Neue',sans-serif;font-size:0.82rem;letter-spacing:0.16em;color:var(--or);text-transform:uppercase;margin-bottom:10px}
+.pv-foot-tag{font-size:0.82rem;color:var(--gris);font-style:italic;margin-bottom:22px}
+.pv-foot-links{display:flex;justify-content:center;gap:24px;font-family:'Helvetica Neue',sans-serif;font-size:0.7rem;color:var(--gris);margin-bottom:16px}
+.pv-foot-copy{font-family:'Helvetica Neue',sans-serif;font-size:0.65rem;color:#2a2a4e}
+</style>
+
+<div class="preview-wrap">
+
+<div class="pv-nav">
+  <div class="pv-logo">L'Académie de la Maîtrise</div>
+  <button class="pv-btn">Rejoindre la liste</button>
+</div>
+
+<div class="pv-hero">
+  <p class="pv-overtitle">La plateforme de transformation en profondeur</p>
+  <h1 class="pv-h1">Vous n'avez pas besoin de plus d'information.<br>Vous avez besoin de <em>maîtrise</em>.</h1>
+  <p class="pv-sub">200+ modules vidéo. Quatre programmes progressifs.<br>Un seul objectif : devenir l'auteur conscient de votre vie.</p>
+  <button class="pv-cta">Rejoindre la liste d'attente</button>
+  <p class="pv-note">Lancement imminent — accès en avant-première réservé</p>
+  <div class="pv-sep"></div>
+</div>
+
+<div class="pv-social">
+  <strong>247</strong> personnes déjà inscrites sur la liste d'attente
+</div>
+
+<div class="pv-section grey">
+  <p class="pv-label">Le constat</p>
+  <h2 class="pv-h2">Vous avez déjà tout lu, tout regardé, tout essayé.</h2>
+  <div class="pv-orline"></div>
+  <p class="pv-body">Pourtant quelque chose résiste. Pas par manque d'information — mais parce que l'information seule ne transforme pas. Ce qui transforme, c'est la profondeur. La répétition intentionnelle. La pratique ancrée dans le réel.</p>
+  <div class="pv-grid2">
+    <div class="pv-prob-item"><p>Vous êtes ambitieux. Vous avancez. Mais vous sentez que quelque chose, en vous, ne suit pas entièrement. Un frein invisible. Une distance entre ce que vous voulez et ce que vous vivez.</p></div>
+    <div class="pv-prob-item"><p>Vous avez investi dans des formations, des livres, des séminaires. Certains ont changé quelque chose. Mais rien n'a encore tout changé. Il manque une profondeur que les surfaces ne donnent pas.</p></div>
+    <div class="pv-prob-item"><p>Vous dirigez, vous créez, vous construisez. Mais le leadership intérieur — la maîtrise de soi en toutes conditions — reste le chantier non terminé.</p></div>
+    <div class="pv-prob-item"><p>Vous cherchez du fond, pas du spectacle. De la substance, pas de la motivation à durée limitée. Quelque chose qui tienne dans le temps et dans la réalité.</p></div>
+  </div>
+</div>
+
+<div class="pv-section">
+  <p class="pv-label">La promesse</p>
+  <h2 class="pv-h2">La maîtrise n'est pas un talent. C'est une pratique.</h2>
+  <div class="pv-orline"></div>
+  <div class="pv-encadre"><p>L'Académie de la Maîtrise est conçue pour ceux qui veulent aller <em>vraiment loin</em>. Pas plus vite — plus profond. Chaque module est une porte. Chaque outil est actionnable dès le soir même. Chaque programme est une étape d'une même transformation cohérente et progressive.</p></div>
+  <p class="pv-body">Ici, pas de promesses de résultats garantis. Pas de formules magiques. Pas de techniques miracles. Uniquement du travail réel, de la profondeur réelle, et des outils qui fonctionnent parce qu'ils sont ancrés dans la réalité du développement humain.</p>
+</div>
+
+<div class="pv-section dark">
+  <p class="pv-label">Le catalogue</p>
+  <h2 class="pv-h2 light">Quatre programmes. Une progression complète.</h2>
+  <div class="pv-orline"></div>
+  <p class="pv-body muted">Du premier éveil à l'intégration finale. Chaque programme s'appuie sur le précédent, sans jamais le rendre obligatoire. Vous entrez là où vous êtes. Vous avancez à votre rythme.</p>
+  <div class="pv-prog-grid">
+    <div class="pv-card p0"><p class="pv-pnum">Programme 0</p><h3 class="pv-ptitle">L'Éveil</h3><p class="pv-psub">Initiation — Porte d'entrée</p><p class="pv-pcount"><strong>8 modules</strong> · Accès inclus</p></div>
+    <div class="pv-card p1"><p class="pv-pnum">Programme 1</p><h3 class="pv-ptitle">Le Code du Désir</h3><p class="pv-psub">Fondations — La mécanique profonde</p><p class="pv-pcount"><strong>32 modules</strong> · Niveau fondations</p></div>
+    <div class="pv-card p2"><p class="pv-pnum">Programme 2</p><h3 class="pv-ptitle">L'Ascension</h3><p class="pv-psub">Maîtrise — Six blocs thématiques</p><p class="pv-pcount"><strong>47 modules</strong> · Intermédiaire–avancé</p></div>
+    <div class="pv-card p3"><p class="pv-pnum">Programme 3</p><h3 class="pv-ptitle">La Haute École</h3><p class="pv-psub">Excellence — Le sommet du catalogue</p><p class="pv-pcount"><strong>60 modules</strong> · Niveau expert</p></div>
+  </div>
+</div>
+
+<div class="pv-section">
+  <p class="pv-label">Le profil</p>
+  <h2 class="pv-h2">Cette plateforme est faite pour vous si…</h2>
+  <div class="pv-orline"></div>
+  <div class="pv-pourqui">
+    <div class="pv-pourqui-item"><span class="pv-check">◆</span><p class="pv-pourqui-text">Vous avez entre 30 et 55 ans, vous êtes actif, ambitieux, déjà sensibilisé au développement personnel — et vous cherchez de la profondeur, pas de la surface.</p></div>
+    <div class="pv-pourqui-item"><span class="pv-check">◆</span><p class="pv-pourqui-text">Vous dirigez, vous créez, ou vous aspirez à le faire — et vous avez compris que le leadership extérieur commence par le leadership intérieur.</p></div>
+    <div class="pv-pourqui-item"><span class="pv-check">◆</span><p class="pv-pourqui-text">Vous voulez un outil de travail régulier sur vous-même — pas un séminaire de week-end. Quelque chose que vous pouvez pratiquer dans votre quotidien réel.</p></div>
+    <div class="pv-pourqui-item"><span class="pv-check">◆</span><p class="pv-pourqui-text">Vous exigez de la qualité. Vous détestez le marketing agressif, les promesses creuses, le ton artificiel. Vous voulez du vrai — dit simplement, clairement, profondément.</p></div>
+  </div>
+</div>
+
+<div class="pv-section cream">
+  <p class="pv-label">La clarté</p>
+  <h2 class="pv-h2">Ce que cette plateforme n'est pas.</h2>
+  <div class="pv-orline"></div>
+  <div class="pv-pas-grid">
+    <div class="pv-pas-item"><span class="pv-x">✕</span><p class="pv-pas-text">Ce n'est pas une formation en ligne généraliste avec 300 heures de contenu dilué.</p></div>
+    <div class="pv-pas-item"><span class="pv-x">✕</span><p class="pv-pas-text">Ce n'est pas de la motivation à durée limitée. Ce qui est construit ici, il tient.</p></div>
+    <div class="pv-pas-item"><span class="pv-x">✕</span><p class="pv-pas-text">Ce n'est pas un réseau de coaching. Pas de communauté obligatoire, pas de groupe.</p></div>
+    <div class="pv-pas-item"><span class="pv-x">✕</span><p class="pv-pas-text">Ce n'est pas une promesse de résultats garantis en X jours. C'est une invitation à travailler vraiment.</p></div>
+  </div>
+</div>
+
+<div class="pv-section dark">
+  <p class="pv-label">Accès en avant-première</p>
+  <h2 class="pv-h2 light">Rejoignez la liste d'attente.</h2>
+  <div class="pv-orline"></div>
+  <p class="pv-body muted">La plateforme est en phase de lancement. Les premières places sont réservées aux personnes inscrites sur la liste d'attente — avec un tarif préférentiel et un accès prioritaire.</p>
+  <div class="pv-avantages">
+    <div class="pv-av-item"><span class="pv-av-num">01</span><p class="pv-av-text">Accès prioritaire dès l'ouverture de la plateforme</p></div>
+    <div class="pv-av-item"><span class="pv-av-num">02</span><p class="pv-av-text">Tarif de lancement réservé aux premiers inscrits</p></div>
+    <div class="pv-av-item"><span class="pv-av-num">03</span><p class="pv-av-text">Accès immédiat au Programme 0 — L'Éveil</p></div>
+  </div>
+  <div class="pv-form-wrap">
+    <div class="pv-form-row">
+      <div class="pv-field"><label>Prénom</label><input id="f-prenom" type="text" placeholder="Votre prénom"></div>
+      <div class="pv-field"><label>Adresse e-mail</label><input id="f-email" type="email" placeholder="votre@email.com"></div>
+    </div>
+    <div class="pv-form-row">
+      <div class="pv-field"><label>Pays</label><select id="f-pays"><option>France</option><option>Belgique</option><option>Suisse</option><option>Canada / Québec</option><option>Afrique francophone</option></select></div>
+      <div class="pv-field"><label>Votre profil</label><select id="f-profil"><option>Dirigeant / Entrepreneur</option><option>Manager / Cadre</option><option>Indépendant / Consultant</option><option>Coach / Formateur</option></select></div>
+    </div>
+    <button class="pv-submit" id="btn-submit" onclick="submitForm()">Réserver ma place →</button>
+    <p class="pv-form-note" id="form-msg">Aucun paiement requis. Vos données sont strictement confidentielles et ne seront jamais cédées.</p>
+  </div>
+  <script>
+  function submitForm() {
+    var prenom = document.getElementById('f-prenom').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var pays = document.getElementById('f-pays').value;
+    var profil = document.getElementById('f-profil').value;
+    var msg = document.getElementById('form-msg');
+    var btn = document.getElementById('btn-submit');
+    if (!prenom || !email) {
+      msg.style.color = '#C9A84C';
+      msg.textContent = 'Merci de renseigner votre prénom et votre email.';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    fetch('https://script.google.com/macros/s/AKfycbzfaipVP9mDq-BVHnSM6UbBeVNGGZTaoDhfV_cumyRDKNs4xVbUzGH-9G7Qfw1rjkc/exec', {
+      method: 'POST',
+      body: JSON.stringify({prenom: prenom, email: email, pays: pays, profil: profil})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.status === 'ok') {
+        btn.textContent = '✓ Inscription confirmée';
+        btn.style.background = '#2a6e2a';
+        msg.style.color = '#a0a8b8';
+        msg.textContent = 'Vous serez parmi les premiers informés du lancement.';
+        document.getElementById('f-prenom').value = '';
+        document.getElementById('f-email').value = '';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Réserver ma place →';
+        msg.style.color = '#c87070';
+        msg.textContent = 'Une erreur est survenue. Réessayez.';
+      }
+    })
+    .catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Réserver ma place →';
+      msg.style.color = '#c87070';
+      msg.textContent = 'Une erreur est survenue. Réessayez.';
+    });
+  }
+  </script>
+</div>
+
+<div class="pv-footer">
+  <p class="pv-foot-logo">L'Académie de la Maîtrise</p>
+  <p class="pv-foot-tag">La transformation en profondeur. Pour ceux qui sont prêts.</p>
+  <div class="pv-foot-links"><span>Mentions légales</span><span>Politique de confidentialité</span><span>Contact</span></div>
+  <p class="pv-foot-copy">© 2026 L'Académie de la Maîtrise — Tous droits réservés</p>
+</div>
+
+</div>
